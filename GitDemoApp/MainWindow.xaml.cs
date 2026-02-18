@@ -1,4 +1,5 @@
-﻿using System.Windows;
+﻿using System;
+using System.Windows;
 
 namespace GitDemoApp
 {
@@ -7,7 +8,6 @@ namespace GitDemoApp
         public MainWindow()
         {
             InitializeComponent();
-            OutputText.Text = "Привет! Я готов к работе!";
         }
 
         private void ShowButton_Click(object sender, RoutedEventArgs e)
@@ -16,12 +16,32 @@ namespace GitDemoApp
 
             if (string.IsNullOrWhiteSpace(text))
             {
-                OutputText.Text = "Пожалуйста, введите какой-нибудь текст!";
+                MessageBox.Show("Пожалуйста, введите текст!",
+                              "Предупреждение",
+                              MessageBoxButton.OK,
+                              MessageBoxImage.Warning);
+                return;
             }
-            else
-            {
-                OutputText.Text = $"Вы написали: {text}\n\nДлина текста: {text.Length} символов";
-            }
+
+            // Считаем статистику
+            int charCount = text.Length;
+            int wordCount = text.Split(new[] { ' ', '\n', '\r' },
+                                       StringSplitOptions.RemoveEmptyEntries).Length;
+            int lineCount = text.Split('\n').Length;
+
+            // Формируем сообщение
+            string message = $"Введенный текст:\n\n{text}\n\n";
+            message += $"Статистика:\n";
+            message += $"📊 Символов: {charCount}\n";
+            message += $"📝 Слов: {wordCount}\n";
+            message += $"📏 Строк: {lineCount}";
+
+            // Открываем новое окно
+            NewWindow newWindow = new NewWindow(message);
+            newWindow.Show();
+
+            // Очищаем поле ввода
+            InputBox.Clear();
         }
     }
 }
